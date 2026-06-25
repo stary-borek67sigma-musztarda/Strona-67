@@ -1,0 +1,16 @@
+﻿<article class="news-item">
+    <h3 class="section-title">@Title</h3>
+    <p class="section-content">
+        @Content
+    </p>
+</article>
+
+@code {
+
+    [Parameter]
+    public required string Title { get; set; }
+
+    [Parameter]
+    public required string Content { get; set; }
+
+}

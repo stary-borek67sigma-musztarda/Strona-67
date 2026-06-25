@@ -1,0 +1,27 @@
+﻿<header class="@className">
+    <div class="container header__content">
+        <div class="header__text">
+            <h1>Kosmos: Nasza Następna Granica</h1>
+            <p>Krótki przewodnik po eksploracji wszechświata</p>
+        </div>
+        <div class="header__subtitle">@FullName (nr albumu: @AlbumNumber)</div>
+    </div>
+</header>
+
+@code {
+    [Parameter]
+    public required string FullName { get; set; }
+
+    [Parameter]
+    public required string AlbumNumber { get; set; }
+
+    [Parameter]
+    public required string Color { get; set; }
+
+    string className = "header_blue";
+
+    protected override void OnInitialized()
+    {
+        className = $"header_{Color}";
+    }
+}

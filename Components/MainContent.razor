@@ -1,0 +1,35 @@
+﻿@inject HttpClient Http
+
+<main>
+    <div class="container">
+        <section class="intro">
+            <h2>Dlaczego badamy kosmos?</h2>
+            <p>Eksploracja kosmosu to nie tylko zaspokajanie ludzkiej ciekawości, ale również rozwój technologii, z których korzystamy na co dzień. Od satelitów GPS po zaawansowane materiały medyczne – kosmos jest bliżej nas, niż myślimy.</p>
+        </section>
+
+        @if (features != null)
+        {
+            <section class="features">
+                @foreach (var feature in features)
+                {
+                    <FeatureComponent Title="@feature.Title" Content="@feature.Content" />
+                }
+            </section>
+        }
+
+        <section class="student-info">
+            <h2>Dane Autora Projektu</h2>
+            <p><strong>Imię i Nazwisko:</strong> Piotr Walczak</p>
+            <p><strong>Numer albumu:</strong> 128810</p>
+        </section>
+    </div>
+</main>
+
+@code {
+    FeatureItem[]? features;
+
+    protected override async Task OnInitializedAsync()
+    {
+        features = await Http.GetFromJsonAsync<FeatureItem[]>("sample-data/features.json");
+    }
+}
